@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành Viên Tinh Hoa | Laniere de Lan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Hệ biến màu hoàng gia đồng bộ toàn trang */
+        :root { 
+            --gold: #D4AF37; 
+            --gold-bright: #FFE082;
+            --red: #8B0000; 
+            --red-bright: #B30000;
+            --bg-dark: #050505; 
+            --bg-box: #0f0f0f; /* Đen đặc cao cấp */
+            --text-light: #ffffff; 
+            --text-muted: #cccccc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; }
+
+        /* Nền hoàng gia: Kết hợp ảnh siêu xe mờ ẩn hiện trong bóng đêm */
+        body { 
+            background: linear-gradient(rgba(5, 5, 5, 0.85), rgba(5, 5, 5, 0.95)), 
+                        url("images/anh 7.jpg") no-repeat center center/cover fixed;
+            color: var(--text-light); 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            cursor: none; /* Ẩn con trỏ mặc định */
+            overflow-x: hidden;
+        }
+
+        a, button, input { cursor: none !important; }
+
+        /* Header Navigation Bar - ĐÃ SỬA LỖI CHỐNG RỚT DÒNG */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            padding: 25px 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: #000000; 
+            border-bottom: 2px solid var(--gold); 
+            flex-wrap: nowrap; /* Khóa dòng, ép các thành phần trên một hàng ngang */
+        }
+
+        .logo { 
+            font-size: 26px; 
+            font-weight: 700; 
+            letter-spacing: 4px; 
+            color: var(--text-light); 
+            text-decoration: none; 
+            text-transform: uppercase; 
+            flex-shrink: 0; /* Bảo vệ logo không bị bóp méo */
+        }
+
+        .logo span { color: var(--gold); }
+
+        /* SỬA LỖI LIÊN HỆ XUỐNG DÒNG: Cấu trúc lại Flexbox cho thanh Nav */
+        nav {
+            display: flex;
+            align-items: center;
+            white-space: nowrap; /* Ngăn chặn việc tự động ngắt chữ xuống dòng */
+        }
+
+        nav a { 
+            color: var(--text-light); 
+            text-decoration: none; 
+            margin-left: 25px; /* Giảm từ 35px xuống 25px để tối ưu khoảng cách */
+            font-size: 16px; /* Đồng bộ font 16px giống các trang khác để cân bằng tỷ lệ */
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--gold); }
+
+        /* SỬA LỖI NÚT ĐĂNG NHẬP XUỐNG DÒNG */
+        .auth-buttons {
+            flex-shrink: 0; /* Cố định khối nút đăng nhập */
+        }
+
+        .auth-buttons a { 
+            margin-left: 20px; 
+            border: 2px solid var(--gold); 
+            padding: 8px 22px; 
+            color: white; 
+            font-weight: 700;
+            text-decoration: none; 
+            background: var(--red); 
+            transition: 0.3s; 
+            display: inline-block;
+            white-space: nowrap; /* Ép chữ Đăng Nhập/Đăng Xuất luôn thẳng dòng */
+        }
+
+        /* Khu vực sảnh đón khách trung tâm */
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 160px 0 100px; /* Tạo khoảng trống an toàn cho Header và Footer */
+        }
+
+        .auth-container { 
+            background: var(--bg-box); 
+            padding: 50px; 
+            width: 460px; 
+            border: 2px solid var(--gold); 
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.95), 0 0 30px rgba(212, 175, 55, 0.1); 
+            border-radius: 4px;
+        }
+
+        .tabs { 
+            display: flex; 
+            justify-content: space-around; 
+            margin-bottom: 45px; 
+            border-bottom: 2px solid rgba(255,255,255,0.05); 
+        }
+
+        .tab { 
+            font-size: 20px; 
+            font-weight: 700; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            padding-bottom: 12px; 
+            cursor: pointer; 
+            color: #888888; 
+            transition: 0.3s; 
+        }
+
+        .tab.active { 
+            color: var(--gold); 
+            border-bottom: 3px solid var(--gold); 
+        }
+
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
+
+        .form-group { 
+            position: relative; 
+            margin-bottom: 40px; 
+        }
+
+        /* Ô nhập liệu tinh gọn, chữ sắc nét */
+        .form-group input { 
+            width: 100%; 
+            background: transparent; 
+            border: none; 
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3); 
+            color: #ffffff; 
+            padding: 12px 0; 
+            font-size: 18px; 
+            font-weight: 700; 
+            outline: none; 
+            transition: border-bottom-color 0.3s;
+        }
+
+        .form-group input:focus { 
+            border-bottom-color: var(--gold-bright); 
+        }
+
+        /* Label di chuyển mượt mà nghệ thuật */
+        .form-group label { 
+            position: absolute; 
+            top: 12px; 
+            left: 0; 
+            color: var(--text-muted); 
+            font-weight: 700;
+            font-size: 16px;
+            pointer-events: none; 
+            transition: 0.3s ease all; 
+            letter-spacing: 1px; 
+        }
+
+        .form-group input:focus ~ label, 
+        .form-group input:valid ~ label { 
+            top: -22px; 
+            font-size: 13px; 
+            color: var(--gold-bright); 
+        }
+
+        /* Nút Đăng Ký / Đăng Nhập đặc quyền quý tộc */
+        .btn-auth { 
+            width: 100%; 
+            background: var(--red); 
+            border: 2px solid var(--gold); 
+            color: white; 
+            padding: 15px; 
+            font-size: 15px; 
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-auth:hover { 
+            background: var(--red-bright);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+            transform: scale(1.02);
+        }
+
+        .back-home { 
+            display: block; 
+            text-align: center; 
+            margin-top: 25px; 
+            color: var(--gold); 
+            font-weight: 700;
+            text-decoration: none; 
+            font-size: 15px; 
+            letter-spacing: 1px;
+        }
+
+        .back-home:hover { color: white; }
+
+        /* Khối Chân Trang (Footer) đồng bộ hệ thống */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+            z-index: 10;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover { color: var(--gold-bright); }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Định dạng Con trỏ chuột tùy biến hoàng gia */
+        .custom-cursor {
+            width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        .custom-cursor-glow {
+            width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+            transition: all 0.08s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Laniere de <span>Lan</span></a>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="gioithieu.html">Giới Thiệu</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="khuyenmai.html">Khuyến Mãi</a>
+            <a href="danhgia.html">Đánh Giá</a>
+            <a href="lienhe.html">Liên Hệ</a>
+        </nav>
+        <div class="auth-buttons" id="auth-section">
+            <a href="dangnhap.html">Đăng Nhập</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="auth-container" id="dynamic-auth-box">
+            <div class="tabs">
+                <span class="tab active" onclick="switchTab('login')">Đăng Nhập</span>
+                <span class="tab" onclick="switchTab('register')">Đăng Ký</span>
+            </div>
+
+            <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" required>
+                    <label>EMAIL THÀNH VIÊN</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPass" required>
+                    <label>MẬT MÃ BẢO MẬT</label>
+                </div>
+                <button type="submit" class="btn-auth">BƯỚC VÀO KHÔNG GIAN VIP</button>
+            </form>
+
+            <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <input type="text" id="regName" required>
+                    <label>DANH XƯNG QUÝ TỘC</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="regEmail" required>
+                    <label>EMAIL THÀNH VIÊN</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="regPass" required>
+                    <label>MẬT MÃ KHỞI TẠO</label>
+                </div>
+                <button type="submit" class="btn-auth">KHỞI TẠO ĐẶC QUYỀN</button>
+            </form>
+
+            <a href="index.html" class="back-home">❮ Trở về trang chủ</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Thương Hiệu</h3>
+                <ul>
+                    <li><a href="#">Lịch sử độc bản</a></li>
+                    <li><a href="#">Triết lý thiết kế</a></li>
+                    <li><a href="#">Đội ngũ nghệ nhân</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kiệt Tác</h3>
+                <ul>
+                    <li><a href="san pham.html">Siêu xe thể thao</a></li>
+                    <li><a href="san pham.html">Bộ sưu tập Bespoke</a></li>
+                    <li><a href="san pham.html">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dịch Vụ</h3>
+                <ul>
+                    <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                    <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                    <li><a href="lien he.html">Đăng ký lái thử</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kết Nối</h3>
+                <ul>
+                    <li><a href="tel:1800LANIERE">Hotline: 1800 LANIERE</a></li>
+                    <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                    <li><a href="#">Đại sứ thương hiệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <script>
+        // 1. Quản lý trạng thái Đăng Nhập toàn hệ thống & Kết xuất Dashboard VIP
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if(user) {
+                // Thay đổi trạng thái trên thanh Navigation Header
+                document.getElementById("auth-section").innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-weight: 700; font-size:18px;">Chào, ${user.name}</span>
+                    <a href="#" style="background:transparent;" onclick="logoutSystem()">Đăng Xuất</a>
+                `;
+
+                // Chuyển đổi nội dung của khối login thành thông báo chào đón hoàng gia
+                document.getElementById("dynamic-auth-box").innerHTML = `
+                    <h2 style="color:var(--gold); text-align:center; font-size:26px; letter-spacing:2px; margin-bottom:20px; font-weight:600;">ĐẶC QUYỀN ĐÃ KÍCH HOẠT</h2>
+                    <p style="text-align:center; color:#e0e0e0; font-size:18px; line-height:1.6; margin-bottom:35px;">Chào mừng Quý khách **${user.name}** đã bước vào không gian bảo mật dành riêng cho giới tinh hoa của Laniere de Lan.</p>
+                    <button class="btn-auth" onclick="window.location.href='index.html'">KHÁM PHÁ KIỆT TÁC</button>
+                    <a href="#" class="back-home" onclick="logoutSystem()">Đăng xuất tài khoản VIP ❯</a>
+                `;
+            }
+        });
+
+        function logoutSystem() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+
+        // 2. Logic điều khiển chuyển đổi Tab Đăng Nhập / Đăng Ký
+        function switchTab(type) {
+            const tabs = document.querySelectorAll('.tab');
+            const forms = document.querySelectorAll('.auth-form');
+            tabs.forEach(t => t.classList.remove('active'));
+            forms.forEach(f => f.classList.remove('active'));
+
+            if(type === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerForm').classList.add('active');
+            }
+        }
+
+        // 3. Logic xử lý Đăng Ký Thành Viên
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById("regName").value;
+            const email = document.getElementById("regEmail").value;
+            const pass = document.getElementById("regPass").value;
+
+            let users = JSON.parse(localStorage.getItem("luxuryUsers")) || [];
+            if(users.some(u => u.email === email)) {
+                alert("Email VIP này đã được đăng ký bảo mật trên hệ thống.");
+                return;
+            }
+
+            users.push({name, email, pass});
+            localStorage.setItem("luxuryUsers", JSON.stringify(users));
+            alert("Khởi tạo tài khoản Thành Viên Tinh Hoa thành công!");
+            switchTab('login');
+        }
+
+        // 4. Logic xử lý Đăng Nhập Không Gian VIP
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            const pass = document.getElementById("loginPass").value;
+
+            let users = JSON.parse(localStorage.getItem("luxuryUsers")) || [];
+            const user = users.find(u => u.email === email && u.pass === pass);
+
+            if(user) {
+                localStorage.setItem("currentUser", JSON.stringify(user));
+                alert(`Xác thực thành công. Chào mừng Quý ngài/Phu nhân ${user.name} quay trở lại.`);
+                window.location.href = "index.html";
+            } else {
+                alert("Mật mã hoặc thông tin bảo mật không chính xác. Vui lòng kiểm tra lại.");
+            }
+        }
+
+        // 5. Logic điều khiển hiệu ứng Con Trỏ Chuột Hoàng Gia đám mây trễ
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Hiệu ứng "phình to" ra khi di chuột vào các vùng tương tác VIP
+        document.querySelectorAll('a, button, .tab, input').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                glow.style.background = 'rgba(214, 175, 55, 0.2)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                glow.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>

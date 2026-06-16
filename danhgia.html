@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lời Trân Quý | Laniere de Lan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Hệ biến màu hoàng gia đồng bộ */
+        :root { 
+            --gold: #D4AF37; 
+            --gold-bright: #ffd875;
+            --bg-dark: #0a0a0a; 
+            --text-light: #ffffff; 
+            --text-muted: #a5a5a5;
+            --red: #8B0000;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            cursor: none; /* Ẩn con trỏ mặc định */
+            overflow-x: hidden;
+        }
+        
+        a, button, input, select { 
+            cursor: none !important; 
+        }
+        
+        /* Header & Navigation Bar - Đã sửa lỗi chống tràn dòng và ép căn ngang */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            padding: 30px 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: rgba(10, 10, 10, 0.95); 
+            border-bottom: 1px solid rgba(214, 175, 55, 0.2);
+            flex-wrap: nowrap; /* Khóa dòng, không cho rớt hàng */
+        }
+        
+        .logo { 
+            font-size: 24px; 
+            font-weight: 600; 
+            letter-spacing: 4px; 
+            color: var(--text-light); 
+            text-decoration: none; 
+            text-transform: uppercase; 
+            flex-shrink: 0;
+        }
+        
+        .logo span { color: var(--gold); }
+        
+        /* SỬA LỖI LIÊN HỆ XUỐNG DÒNG: Sử dụng Flexbox cố định cho thanh menu */
+        nav {
+            display: flex;
+            align-items: center;
+            white-space: nowrap; /* Ngăn ngắt dòng chữ chữ */
+        }
+        
+        nav a { 
+            color: var(--text-light); 
+            text-decoration: none; 
+            margin-left: 25px; /* Giảm nhẹ từ 35px xuống 25px để bảo toàn không gian hiển thị */
+            font-size: 16px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active { color: var(--gold); }
+
+        /* SỬA LỖI NÚT ĐĂNG NHẬP XUỐNG DÒNG: Khóa cứng tỷ lệ co giãn */
+        .auth-buttons {
+            flex-shrink: 0;
+        }
+
+        .auth-buttons a { 
+            margin-left: 20px; 
+            border: 2px solid var(--gold); 
+            padding: 8px 22px; 
+            color: white; 
+            font-weight: 700;
+            text-decoration: none; 
+            background: var(--red); 
+            transition: all 0.3s ease; 
+            display: inline-block;
+            white-space: nowrap;
+        }
+        
+        .auth-buttons a:hover {
+            background: var(--gold);
+            color: #000000;
+        }
+
+        /* Container & Nội dung chính */
+        .container { max-width: 900px; margin: 200px auto 120px; text-align: center; padding: 0 20px; }
+        .title { font-size: 42px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 60px; font-weight: 300; color: var(--text-light); }
+
+        /* Carousel Trải nghiệm Premium */
+        .carousel-container { position: relative; min-height: 280px; display: flex; align-items: center; justify-content: center; }
+        .review-card { display: none; animation: fadeEffect 0.8s ease-in-out; max-width: 750px; }
+        .review-card.active { display: block; }
+        .review-text { font-style: italic; font-size: 24px; line-height: 1.8; margin-bottom: 35px; color: #e5e5e5; }
+        .review-author { font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+
+        .carousel-nav { display: flex; justify-content: center; gap: 50px; margin-top: 20px; }
+        .nav-btn { background: transparent; border: none; color: var(--gold); font-size: 32px; cursor: pointer; outline: none; transition: color 0.3s; }
+        .nav-btn:hover { color: white; }
+
+        @keyframes fadeEffect { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Khối Footer Thượng Lưu */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold-bright);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Định dạng Con trỏ chuột tùy biến */
+        .custom-cursor {
+            width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        .custom-cursor-glow {
+            width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+            transition: all 0.08s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Laniere de <span>Lan</span></a>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="gioithieu.html">Giới Thiệu</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="khuyenmai.html">Khuyến Mãi</a>
+            <a href="danhgia.html" class="active">Đánh Giá</a> <a href="lien he.html">Liên Hệ</a>
+        </nav>
+        <div class="auth-buttons" id="auth-section">
+            <a href="dangnhap.html">Đăng Nhập</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="title">Cảm Nhận Từ Giới Tinh Hoa</h1>
+
+        <div class="carousel-container">
+            <div class="review-card active">
+                <p class="review-text">"Sở hữu một chiếc Laniere de Lan không đơn thuần là việc mua một phương tiện di chuyển, đó là một khoản đầu tư xứng tầm cho cảm xúc và khẳng định vị thế độc tôn của tôi trên thương trường."</p>
+                <p class="review-author">— Shark Minh Hoàng, Nhà sáng lập Alpha Capital</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Sự tỉ mỉ đến từng đường kim mũi chỉ kết hợp cùng động cơ gầm rú đầy mãnh lực khiến tôi hoàn toàn bị choáng ngợp. Một trải nghiệm lái đỉnh cao mà khó có hãng xe nào chạm tới."</p>
+                <p class="review-author">— Doanh nhân Anna Nguyễn</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Sở hữu một chiếc Laniere không đơn thuần là mua một phương tiện di chuyển, mà là đặc quyền sở hữu một di sản cơ khí độc bản. Cảm giác tiếng động cơ V12 vang lên trong hầm xe tư nhân của gia tộc thực sự là một thứ nghệ thuật thuần khiết."</p>
+                <p class="review-author">— Vương Hoàng Long, Chủ tịch Long Thần Group & Nhà sưu tầm xe</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Hệ thống khí động học ALA trên chiếc V12 SVJ hoạt động quá hoàn hảo khi tôi test thử tại đường đua quốc tế. Laniere de Lan đã tạo nên một chiếc xe có khả năng bẻ gãy mọi giới hạn vật lý thông thường."</p>
+                <p class="review-author">— Tay đua chuyên nghiệp Marcus Vũ, Giải GT3 Championship</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Sự đột phá của dòng Revuelto Hybrid khiến tôi hoàn toàn thay đổi định kiến về siêu xe năng lượng mới. Sức mạnh cơ bắp điên rồ kết hợp với sự êm ái tuyệt đối của động cơ điện tạo ra một trải nghiệm công nghệ đỉnh cao."</p>
+                <p class="review-author">— Đăng Khoa, Giám đốc Quỹ đầu tư mạo hiểm NextGen</p>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Mỗi chi tiết da cá nhân hóa Bespoke bên trong khoang lái của Laniere đều được khâu tay tinh xảo tới mức hoàn mỹ, mùi hương quý tộc đặc trưng không thể trộn lẫn. Chiếc Roadster Spyder của tôi chính là món trang sức lộng lẫy nhất trên đại lộ."</p>
+                <p class="review-author">— Phu nhân Isabella Trịnh, Nhà sáng lập tạp chí Heritage Luxury</p>
+            </div>
+        </div>
+
+        <div class="carousel-nav">
+            <button class="nav-btn" onclick="moveSlide(-1)">❮</button>
+            <button class="nav-btn" onclick="moveSlide(1)">❯</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Thương Hiệu</h3>
+                <ul>
+                    <li><a href="gioi thieu.html">Lịch sử độc bản</a></li>
+                    <li><a href="#">Triết lý thiết kế</a></li>
+                    <li><a href="#">Đội ngũ nghệ nhân</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kiệt Tác</h3>
+                <ul>
+                    <li><a href="san pham.html">Siêu xe thể thao</a></li>
+                    <li><a href="san pham.html">Bộ sưu tập Bespoke</a></li>
+                    <li><a href="san pham.html">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dịch Vụ</h3>
+                <ul>
+                    <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                    <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                    <li><a href="lien he.html">Đăng ký lái thử</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kết Nối</h3>
+                <ul>
+                    <li><a href="tel:1800LANIERE">Hotline: 1800 LANIERE</a></li>
+                    <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                    <li><a href="#">Đại sứ thương hiệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <script>
+        // 1. Quản lý trạng thái Đăng Nhập đồng bộ hệ thống
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if(user) {
+                document.getElementById("auth-section").innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-weight: 600; font-size:16px;">Chào, ${user.name}</span>
+                    <a href="#" style="background:transparent;" onclick="localStorage.removeItem('currentUser');location.reload();">Đăng Xuất</a>
+                `;
+            }
+        });
+
+        // 2. Logic vận hành Carousel Review
+        let currentIdx = 0;
+        const slides = document.querySelectorAll('.review-card');
+
+        function moveSlide(step) {
+            slides[currentIdx].classList.remove('active');
+            currentIdx += step;
+            if(currentIdx >= slides.length) currentIdx = 0;
+            if(currentIdx < 0) currentIdx = slides.length - 1;
+            slides[currentIdx].classList.add('active');
+        }
+
+        // Tự động chuyển đánh giá sau mỗi 8 giây để tăng tính tương tác sinh động
+        setInterval(() => {
+            moveSlide(1);
+        }, 8000);
+
+        // 3. Logic điều khiển Con Trỏ Chuột Hoàng Gia đám mây trễ
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Kích hoạt hiệu ứng phóng đại khi rê chuột vào phần tử tương tác
+        document.querySelectorAll('a, button, .nav-btn').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                glow.style.background = 'rgba(214, 175, 55, 0.2)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                glow.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Di Sản Trường Tồn | Laniere de Lan</title>
+    <!-- Nhúng Font chữ đồng bộ phong cách tạp chí cao cấp -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-bright: #FFE082;
+            --red: #8B0000;
+            --red-bright: #B30000;
+            --text-light: #ffffff;
+            --text-muted: #a5a5a5;
+            --bg-dark: #050505;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #000000;
+            cursor: none; /* Ẩn con trỏ mặc định toàn trang */
+        }
+        
+        a, button, input { cursor: none !important; }
+
+        /* Khung chứa trang hỗ trợ chuyển đổi màu nền mượt mà */
+        .luxury-page-container {
+            background: #000000; 
+            color: var(--text-light); 
+            overflow-x: hidden;
+            padding-top: 80px; 
+        }
+
+        /* Thanh Header điều hướng trên trang con */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.95), rgba(0,0,0,0.0));
+            box-sizing: border-box;
+            transition: all 0.5s ease;
+        }
+
+        header.scrolled {
+            background: rgba(5, 5, 5, 0.98);
+            padding: 15px 50px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            flex-shrink: 0;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .logo span { color: var(--gold); }
+
+        nav {
+            display: flex;
+            gap: 25px; 
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+            transition: color 0.3s;
+            white-space: nowrap;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        nav a:hover, nav a.active { color: var(--gold-bright); }
+
+        .auth-buttons {
+            flex-shrink: 0;
+        }
+
+        .auth-buttons a {
+            border: 2px solid var(--gold);
+            padding: 8px 20px;
+            font-weight: 700;
+            background: var(--red);
+            transition: all 0.3s;
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+            display: inline-block;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .auth-buttons a:hover {
+            background: var(--red-bright);
+            box-shadow: 0 0 15px rgba(214, 175, 55, 0.4);
+        }
+
+        /* Banner Biên Tập Tạp Chí */
+        .hero-editorial { 
+            height: 50vh; 
+            position: relative; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+        }
+        
+        .hero-editorial::before { 
+            content: ""; 
+            position: absolute; 
+            inset: 0; 
+            background: url("images/anh nen 1.jpg") center/cover fixed; 
+            filter: brightness(0.3); 
+        }
+        
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent, #000000); }
+        .hero-content { position: relative; z-index: 2; padding: 0 20px; }
+        .main-heading { font-family: 'Cormorant Garamond', serif; font-size: 60px; letter-spacing: 12px; margin: 15px 0; font-weight: 300; }
+        .sub-heading { letter-spacing: 8px; color: var(--gold); font-size: 13px; font-family: 'Montserrat', sans-serif; }
+        .line-gold { width: 100px; height: 1px; background: var(--gold); margin: 20px auto; }
+        
+        /* Cấu trúc Layout bài viết kiểu Tạp chí thời trang */
+        .magazine-content { max-width: 1100px; margin: 0 auto; padding: 80px 20px 20px; }
+        .row-content { display: flex; align-items: center; gap: 60px; margin-bottom: 120px; } 
+        .row-content.reverse { flex-direction: row-reverse; }
+        
+        /* Khung ảnh Responsive chống lỗi mất/ẩn ảnh */
+        .col-img { flex: 1; }
+        .img-frame { 
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.05);
+            overflow: hidden;
+        }
+        
+        .img-frame::after { 
+            content: ""; 
+            position: absolute; 
+            inset: -15px; 
+            border: 1px solid rgba(214, 175, 55, 0.2); 
+            pointer-events: none; 
+        }
+        
+        .story-responsive-img {
+            width: 100%;
+            height: 420px;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .img-frame:hover .story-responsive-img {
+            transform: scale(1.05);
+        }
+        
+        .col-text { flex: 1.2; font-family: 'Cormorant Garamond', serif; }
+        .chapter-index { color: var(--gold); letter-spacing: 3px; font-size: 12px; display: block; margin-bottom: 10px; font-family: 'Montserrat', sans-serif; }
+        .col-text h3 { font-size: 32px; margin-bottom: 20px; font-weight: 400; color: #ffffff; letter-spacing: 2px; }
+        .col-text p { font-size: 18px; line-height: 1.8; color: var(--text-muted); text-align: justify; }
+
+        /* Banner Ngắt Đoạn (Quotes) Full Width */
+        .editorial-break-block { height: 45vh; position: relative; display: flex; align-items: center; justify-content: center; text-align: center; margin: 40px 0; }
+        .editorial-break-block::before { content: ""; position: absolute; inset: 0; background: url('images/anh 1.jpg') center/cover fixed; filter: brightness(0.25); }
+        .editorial-break-block.dynamic-bg::before { background-image: url('images/anh 4.jpg'); }
+        .break-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+        .break-inner { position: relative; z-index: 2; max-width: 750px; padding: 0 20px; }
+        .quote-text { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; color: var(--gold); line-height: 1.4; }
+        .quote-author { color: #888; font-size: 11px; letter-spacing: 4px; display: block; margin-top: 20px; font-family: 'Montserrat', sans-serif; }
+
+        /* Khối Chân Trang (Footer) Tinh Hoa */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+            position: relative;
+            z-index: 10;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover { color: var(--gold-bright); }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Định dạng Con trỏ chuột tùy biến */
+        .custom-cursor {
+            width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        .custom-cursor-glow {
+            width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+            transition: all 0.08s ease-out;
+        }
+
+        /* Responsive trên thiết bị di động */
+        @media (max-width: 992px) {
+            header { 
+                padding: 15px 20px; 
+                flex-direction: column; 
+                gap: 15px;
+                position: static; 
+                background: #0a0a0a;
+            }
+            header.scrolled { padding: 15px 20px; }
+            .luxury-page-container { padding-top: 0; }
+            nav { 
+                flex-wrap: wrap; 
+                justify-content: center; 
+                gap: 15px; 
+            }
+            nav a { font-size: 13px; }
+            .auth-buttons { margin-top: 5px; }
+            
+            .row-content, .row-content.reverse { flex-direction: column; gap: 40px; margin-bottom: 80px; }
+            .main-heading { font-size: 38px; letter-spacing: 6px; }
+            .story-responsive-img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="luxury-page-container" id="luxuryAboutPage">
+
+        <header id="main-header">
+            <a href="index.html" class="logo">Laniere de <span>Lan</span></a>
+            <nav>
+                <a href="index.html">Trang Chủ</a>
+                <a href="gioithieu.html" class="active">Giới Thiệu</a>
+                <a href="sanpham.html">Sản Phẩm</a>
+                <a href="khuyenmai.html">Khuyến Mãi</a>
+                <a href="danhgia.html">Đánh Giá</a>
+                <a href="lienhe.html">Liên Hệ</a>
+            </nav>
+            <div class="auth-buttons" id="auth-section">
+                <a href="dangnhap.html">Đăng Nhập</a>
+            </div>
+        </header>
+        
+        <section class="hero-editorial">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h2 class="sub-heading">DI SẢN TRƯỜNG TỒN</h2>
+                <h1 class="main-heading">LANIERE DE LAN</h1>
+                <div class="line-gold"></div>
+                <p>Nơi sức mạnh cơ khí chạm ngưỡng nghệ thuật đích thực.</p>
+            </div>
+        </section>
+
+        <section class="magazine-content">
+            
+            <div class="row-content">
+                <div class="col-img">
+                    <div class="img-frame">
+                        <img src="images/anh 7.jpg" alt="Triết lý khởi nguồn" class="story-responsive-img">
+                    </div>
+                </div>
+                <div class="col-text">
+                    <span class="chapter-index">CHAPTER I</span>
+                    <h3>TRIẾT LÝ KHỞI NGUỒN</h3>
+                    <p>Mọi kiệt tác trên thế giới đều bắt đầu từ một nỗi ám ảnh nguyên bản về sự hoàn hảo. Tại Laniere de Lan, chúng tôi không tìm kiếm những con số hiệu năng vô hồn trên giấy tờ. Chúng tôi đi tìm sự kết nối vô hình nhưng mạnh mẽ giữa linh hồn của người cầm lái và khối động cơ gào thét đầy kiêu hãnh sau lưng.</p>
+                </div>
+            </div>
+
+            <div class="row-content reverse">
+                <div class="col-img">
+                    <div class="img-frame">
+                        <img src="images/anh 6.jpg" alt="Đặc quyền Bespoke" class="story-responsive-img">
+                    </div>
+                </div>
+                <div class="col-text">
+                    <span class="chapter-index">CHAPTER II</span>
+                    <h3>ĐẶC QUYỀN BESPOKE</h3>
+                    <p>Khách hàng của chúng tôi không đến để mua những chiếc xe có sẵn trên dây chuyền hàng loạt. Họ đến để đặt hàng những bức tượng điêu khắc chuyển động độc bản. Từ một màu sơn được pha trộn riêng theo sắc hoàng hôn, tạo nên một tuyên ngôn đanh thép về cái tôi kiệt xuất.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="editorial-break-block">
+            <div class="break-overlay"></div>
+            <div class="break-inner">
+                <p class="quote-text">"Nếu món đồ đó chưa tồn tại, hãy tự tay thiết kế ra nó."</p>
+                <span class="quote-author">— TRIẾT LÝ KIẾN TẠO LANIERE DE LAN</span>
+            </div>
+        </section>
+
+        <section class="magazine-content">
+
+            <div class="row-content">
+                <div class="col-img">
+                    <div class="img-frame">
+                        <img src="images/anh 5.jpg" alt="Thánh đường cơ khí" class="story-responsive-img">
+                    </div>
+                </div>
+                <div class="col-text">
+                    <span class="chapter-index">CHAPTER III</span>
+                    <h3>THÁNH ĐƯỜNG CƠ KHÍ</h3>
+                    <p>Để xứng đáng với những cỗ máy Hypercar triệu đô, không gian xưởng chế tác và bàn giao của Laniere được xây dựng như một thánh đường nghệ thuật đương đại với sàn phủ carbon nguyên khối cao cấp.</p>
+                </div>
+            </div>
+
+            <div class="row-content reverse">
+                <div class="col-img">
+                    <div class="img-frame">
+                        <img src="images/anh 3.jpg" alt="Kỹ nghệ đường đua" class="story-responsive-img">
+                    </div>
+                </div>
+                <div class="col-text">
+                    <span class="chapter-index">CHAPTER IV</span>
+                    <h3>KỸ NGHỆ ĐƯỜNG ĐUA</h3>
+                    <p>Bên dưới lớp vỏ bóng bẩy của sự xa hoa là dòng máu thuần khiết từ những đường đua khốc liệt nhất hành tinh. Đội ngũ kỹ sư tại Laniere de Lan đảm bảo mỗi cú chạm cờ-lê đều đạt đến độ chính xác tuyệt đối.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="editorial-break-block dynamic-bg">
+            <div class="break-overlay"></div>
+            <div class="break-inner">
+                <p class="quote-text">"Thời gian có thể tàn phá mọi thứ, ngoại trừ giá trị của một di sản độc bản."</p>
+                <span class="quote-author">— HỘI ĐỒNG SÁNG LẬP LANIERE</span>
+            </div>
+        </section>
+
+        <section class="magazine-content" style="padding-bottom: 100px;">
+
+            <div class="row-content">
+                <div class="col-img">
+                    <div class="img-frame">
+                        <img src="images/anh nen 1.jpg" alt="Hành trình tương lai" class="story-responsive-img">
+                    </div>
+                </div>
+                <div class="col-text">
+                    <span class="chapter-index">CHAPTER V</span>
+                    <h3>HÀNH TRÌNH TƯƠNG LAI</h3>
+                    <p>Thế giới xa xỉ đang chuyển mình với kỷ nguyên điện hóa đầy thách thức. Laniere de Lan đã và đang đi tiên phong trong việc đón đầu những siêu phẩm Megacar chạy điện với công suất hàng ngàn mã lực.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Bổ sung phần Footer hoàn chỉnh theo yêu cầu -->
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Thương Hiệu</h3>
+                    <ul>
+                        <li><a href="gioi thieu.html">Lịch sử độc bản</a></li>
+                        <li><a href="#">Triết lý thiết kế</a></li>
+                        <li><a href="#">Đội ngũ nghệ nhân</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kiệt Tác</h3>
+                    <ul>
+                        <li><a href="san pham.html">Siêu xe thể thao</a></li>
+                        <li><a href="san pham.html">Bộ sưu tập Bespoke</a></li>
+                        <li><a href="san pham.html">Limited Edition</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Dịch Vụ</h3>
+                    <ul>
+                        <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                        <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                        <li><a href="lien he.html">Đăng ký lái thử</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Kết Nối</h3>
+                    <ul>
+                        <li><a href="tel:1800LANIERE">Hotline: 1800 LANIERE</a></li>
+                        <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                        <li><a href="#">Đại sứ thương hiệu</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. All Rights Reserved.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- DOM Nguyên tố con trỏ chuột nghệ thuật -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <script>
+        // 1. Hiệu ứng làm mờ và đổi nền thanh điều hướng khi cuộn trang
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Kiểm tra trạng thái đăng nhập VIP từ hệ thống LocalStorage
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if(user) {
+                document.getElementById("auth-section").innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-weight: 700; font-size:15px; font-family:'Cormorant Garamond', serif; letter-spacing:1px;">Chào, ${user.name}</span>
+                    <a href="#" style="background:transparent; border-color:transparent; padding:0;" onclick="logoutSystem()">Đăng Xuất</a>
+                `;
+            }
+        });
+
+        function logoutSystem() {
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+
+        // 3. Logic xử lý hiệu ứng Con Trỏ Chuột Hoàng Gia đuổi theo độ trễ
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Tương tác phóng to lõi tâm khi di chuột vào vùng bấm điều hướng
+        document.querySelectorAll('a, button, .img-frame').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                glow.style.background = 'rgba(214, 175, 55, 0.15)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                glow.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>

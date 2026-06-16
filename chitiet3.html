@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laniere Urus Hyper SUV | Laniere de Lan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Hệ biến màu sắc hoàng gia đồng bộ toàn trang */
+        :root { 
+            --gold: #D4AF37; 
+            --gold-bright: #FFE082;
+            --bg-dark: #0a0a0a; 
+            --bg-box: #0f0f0f;
+            --text-light: #ffffff; 
+            --text-muted: #a5a5a5;
+            --red: #8B0000;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            cursor: none; /* Ẩn con trỏ mặc định */
+        }
+        
+        a, button, input, table { cursor: none !important; }
+        
+        /* Header Navigation Toàn Cục */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            padding: 30px 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: rgba(10, 10, 10, 0.95); 
+            border-bottom: 1px solid rgba(214, 175, 55, 0.2);
+        }
+        
+        .logo { 
+            font-size: 24px; 
+            font-weight: 600; 
+            letter-spacing: 4px; 
+            color: var(--text-light); 
+            text-decoration: none; 
+            text-transform: uppercase; 
+        }
+        
+        .logo span { color: var(--gold); }
+        
+        nav a { 
+            color: var(--text-light); 
+            text-decoration: none; 
+            margin-left: 35px; 
+            font-size: 16px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active { color: var(--gold); }
+
+        .auth-buttons a { 
+            margin-left: 20px; 
+            border: 2px solid var(--gold); 
+            padding: 8px 22px; 
+            color: white; 
+            font-weight: 700;
+            text-decoration: none; 
+            background: var(--red);
+            transition: all 0.3s ease; 
+        }
+        
+        .auth-buttons a:hover { 
+            background: var(--gold); 
+            color: #000; 
+        }
+
+        /* Khu Vực Khối Nội Dung Chi Tiết Siêu Xe */
+        .wrapper {
+            flex: 1;
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 160px 20px 80px;
+        }
+
+        .back-link { 
+            display: inline-block; 
+            color: var(--gold); 
+            font-weight: bold; 
+            text-decoration: none; 
+            margin-bottom: 30px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        
+        .back-link:hover { color: var(--text-light); }
+
+        .detail-box { 
+            display: flex; 
+            gap: 60px; 
+            align-items: flex-start;
+        }
+        
+        .car-visual { flex: 1; }
+        
+        .car-visual img { 
+            width: 100%; 
+            max-width: 550px; 
+            border: 2px solid var(--gold); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.8); 
+            transition: transform 0.5s ease;
+        }
+        
+        .car-visual img:hover {
+            transform: scale(1.02);
+        }
+
+        .car-text { flex: 1; }
+        
+        .car-text h2 { 
+            font-size: 42px; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin-bottom: 15px; 
+            font-weight: 400;
+        }
+        
+        .car-text .price { 
+            font-size: 28px; 
+            color: var(--gold); 
+            font-weight: bold; 
+            margin-bottom: 25px; 
+            letter-spacing: 1px;
+        }
+        
+        .car-text p { 
+            font-size: 18px; 
+            line-height: 1.8; 
+            color: #ccc; 
+            margin-bottom: 35px; 
+            text-align: justify; 
+        }
+        
+        /* Bảng thông số kỹ thuật Bespoke */
+        .specs-list { width: 100%; border-collapse: collapse; }
+        
+        .specs-list td { 
+            padding: 15px 0; 
+            border-bottom: 1px solid rgba(214,175,55,0.2); 
+            font-size: 18px; 
+        }
+        
+        .specs-list td.lbl { 
+            color: var(--gold); 
+            font-weight: bold; 
+            width: 40%; 
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Chân Trang Hệ Thống Toàn Cục (Footer) */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover { color: var(--gold-bright); }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Định dạng Hệ thống Con trỏ hoàng gia tùy biến */
+        .custom-cursor {
+            width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        .custom-cursor-glow {
+            width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+            transition: all 0.08s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Laniere de <span>Lan</span></a>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="gioi thieu.html">Giới Thiệu</a>
+            <a href="san pham.html" class="active">Sản Phẩm</a>
+            <a href="khuyen mai.html">Khuyến Mãi</a>
+            <a href="danhgia.html">Đánh Giá</a>
+            <a href="lien he.html">Liên Hệ</a>
+        </nav>
+        <div class="auth-buttons" id="auth-section">
+            <a href="dang nhap.html">Đăng Nhập</a>
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <a class="back-link" onclick="if(typeof loadContent === 'function') { loadContent('san pham.html'); return false; }" href="san pham.html">← Trở về bộ sưu tập</a>
+        
+        <div class="detail-box">
+            <div class="car-visual">
+                <img src="images/anh 3.jpg" alt="Laniere Urus Hyper SUV">
+            </div>
+            <div class="car-text">
+                <h2>Laniere Urus Hyper SUV</h2>
+                <div class="price">38.000.000.000 VND</div>
+                <p>Dòng siêu xe gầm cao tối thượng định nghĩa lại mọi giới hạn vật lý. Vừa mang DNA của một chiếc xe đua trường đại lộ, vừa sở hữu sự đa dụng sang trọng phục vụ những chuyến hành trình xuyên quốc gia của giới thượng lưu.</p>
+                
+                <table class="specs-list">
+                    <tr>
+                        <td class="lbl">Động cơ</td>
+                        <td>V8 Tăng áp kép 4.0L</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Công suất</td>
+                        <td>666 Mã lực</td>
+                    </tr>
+                    <tr>
+                        <td class="lbl">Vận tốc tối đa</td>
+                        <td>306 km/h</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Thương Hiệu</h3>
+                <ul>
+                    <li><a href="#">Lịch sử độc bản</a></li>
+                    <li><a href="#">Triết lý thiết kế</a></li>
+                    <li><a href="#">Đội ngũ nghệ nhân</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kiệt Tác</h3>
+                <ul>
+                    <li><a href="san pham.html">Siêu xe thể thao</a></li>
+                    <li><a href="san pham.html">Bộ sưu tập Bespoke</a></li>
+                    <li><a href="san pham.html">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dịch Vụ</h3>
+                <ul>
+                    <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                    <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                    <li><a href="lien he.html">Đăng ký lái thử</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kết Nối</h3>
+                <ul>
+                    <li><a href="tel:1800LANIERE">Hotline: 1800 LANIERE</a></li>
+                    <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                    <li><a href="#">Đại sứ thương hiệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <script>
+        // 1. Nhận diện danh tính VIP từ hệ thống LocalStorage toàn cục
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if(user) {
+                document.getElementById("auth-section").innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-weight: 600; font-size:16px;">Chào, ${user.name}</span>
+                    <a href="#" style="background:transparent;" onclick="localStorage.removeItem('currentUser');location.reload();">Đăng Xuất</a>
+                `;
+            }
+        });
+
+        // 2. Logic dịch chuyển mượt mà của hệ thống con trỏ Custom
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Tạo tương tác phình to quầng hào quang khi hover vào vùng chức năng
+        document.querySelectorAll('a, button, tr').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                glow.style.background = 'rgba(214, 175, 55, 0.2)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                glow.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>

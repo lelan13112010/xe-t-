@@ -1,0 +1,441 @@
+  root {
+            gold: #D4AF37;
+            gold-bright: #FFE082;
+            red: #8B0000;
+            red-bright: #B30000;
+            bg-dark: #0a0a0a;
+            bg-card: #161616;
+            text-light: #ffffff;
+            text-muted: #cccccc; /* Tăng độ sáng cho text muted */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation - Làm đậm và thêm shadow */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), rgba(0,0,0,0.3));
+            transition: background 0.5s ease;
+        }
+
+        header.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            padding: 20px 50px;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700; /* Đậm hơn */
+            letter-spacing: 4px;
+            color: var(--text-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 18px;
+            font-weight: 700; /* Đậm hơn */
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9);
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold-bright);
+        }
+
+        .auth-buttons a {
+            margin-left: 20px;
+            border: 2px solid var(--gold);
+            padding: 8px 20px;
+            font-weight: 700;
+            background: rgba(0,0,0,0.6);
+            transition: all 0.3s;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .auth-buttons a:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+        }
+
+        /* Fullscreen Banner */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+			align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(80%); /* Tăng nhẹ độ sáng ảnh nhưng tăng tương phản chữ */
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 700; /* Đậm rõ rệt */
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: var(--gold-bright);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        /* NÚT KIỂM TRA/KHÁM PHÁ KIỆT TÁC - ĐẬM VÀ RÕ RÀNG */
+        .btn-luxury {
+            display: inline-block;
+            padding: 18px 45px;
+            border: 2px solid var(--gold);
+            background-color: var(--red); /* Đổi sang nền đỏ đặc để nổi bật trên xe xanh */
+            color: var(--text-light);
+            font-weight: 700; /* Chữ đậm */
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 16px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .btn-luxury:hover {
+            background-color: var(--red-bright);
+            border-color: var(--text-light);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Section Reveal Styles */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Intro Section */
+        .intro-section {
+            padding: 120px 10%;
+            text-align: center;
+            background: var(--bg-dark);
+        }
+
+        .intro-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .intro-section p {
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 1.8;
+            color: var(--text-light); /* Đổi từ muted sang trắng hẳn cho rõ */
+            max-width: 850px;
+            margin: 0 auto;
+        }
+/* Footer 4 Cột */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 17px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold-bright);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* CHATBOX ĐẬM - ĐẶC NỀN - SIÊU SẮC NÉT */
+        .chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 2000;
+        }
+
+        .chat-trigger {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: var(--red); /* Đổi sang đỏ đậm quý tộc cho dễ nhìn */
+            border: 2px solid var(--gold);
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            transition: all 0.3s;
+        }
+
+        .chat-trigger:hover {
+            background: var(--gold);
+            color: var(--bg-dark);
+            transform: scale(1.1);
+        }
+
+        .chat-box {
+            position: fixed;
+            bottom: 110px;
+            right: 30px;
+            width: 400px;
+            height: 520px;
+            background: #111111; /* Đen đặc hoàn toàn, bỏ xuyên thấu */
+            border: 2px solid var(--gold); /* Viền vàng dày rõ rệt */
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .chat-box.open {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+.chat-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--red), #550000);
+            border-bottom: 2px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h4 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .chat-close {
+            cursor: pointer;
+            color: var(--gold-bright);
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: #161616; /* Nền tối đặc */
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 14px 18px;
+            font-size: 16px;
+            font-weight: 600; /* Làm chữ chat đậm lên */
+            line-height: 1.5;
+            border-radius: 4px;
+        }
+
+        .msg.bot {
+            background: #262626; /* Đậm hơn để tương phản chữ trắng */
+            color: #ffffff;
+            align-self: flex-start;
+            border-left: 4px solid var(--gold);
+        }
+
+        .msg.user {
+            background: var(--gold);
+            color: #000000; /* Chữ đen trên nền vàng để cực kỳ rõ */
+            align-self: flex-end;
+            font-weight: 700;
+        }
+
+        .chat-suggestions {
+            padding: 12px 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: #111111;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .suggest-btn {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid var(--gold);
+            color: var(--gold-bright);
+            font-weight: 700;
+            padding: 8px 14px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .suggest-btn:hover {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .chat-input-area {
+            padding: 15px 20px;
+            display: flex;
+            background: #111111;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .chat-input-area button {
+            background: transparent;
+            border: none;
+            color: var(--gold-bright);
+            font-weight: 700;
+            font-size: 17px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+		 .auth-buttons a { 
+            margin-left: 20px; 
+            border: 2px solid var(--gold); 
+            padding: 8px 22px; 
+            color: white; 
+            font-weight: 700;
+            text-decoration: none; 
+            transition: 0.3s; 
+        }
+
+        .auth-buttons a:hover { 
+            background: var(--gold); 
+            color: #000; 
+}
+    /* Ẩn con trỏ chuột mặc định khi vào web */
+    body { cursor: none; }
+    a, button, input { cursor: none !important; }
+
+    /* Tạo con trỏ chuột hoàng gia tùy biến */
+    .custom-cursor {
+        width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+        position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+        transition: width 0.2s, height 0.2s;
+    }
+    /* Quầng hào quang rộng xung quanh con trỏ */
+    .custom-cursor-glow {
+        width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+        position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+        transition: all 0.08s ease-out;
+    }

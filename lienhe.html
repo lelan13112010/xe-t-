@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kết Nối Độc Bản | Laniere de Lan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Hệ biến màu hoàng gia đồng bộ */
+        :root { 
+            --gold: #D4AF37; 
+            --gold-bright: #ffd875;
+            --bg-dark: #0a0a0a; 
+            --text-light: #ffffff; 
+            --text-muted: #a5a5a5;
+            --red: #8B0000;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cormorant Garamond', serif; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            cursor: none; /* Ẩn con trỏ mặc định */
+            overflow-x: hidden;
+        }
+        
+        a, button, input, textarea { 
+            cursor: none !important; 
+        }
+        
+        /* Header & Navigation Bar - ĐÃ SỬA LỖI CHỐNG RỚT DÒNG */
+        header { 
+            position: fixed; 
+            top: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            padding: 30px 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: rgba(10, 10, 10, 0.95); 
+            border-bottom: 1px solid rgba(214, 175, 55, 0.2);
+            flex-wrap: nowrap; /* Khóa dòng, ép các thành phần trên một hàng ngang */
+        }
+        
+        .logo { 
+            font-size: 24px; 
+            font-weight: 600; 
+            letter-spacing: 4px; 
+            color: var(--text-light); 
+            text-decoration: none; 
+            text-transform: uppercase; 
+            flex-shrink: 0; /* Bảo vệ logo không bị bóp méo */
+        }
+        
+        .logo span { color: var(--gold); }
+        
+        /* SỬA LỖI LIÊN HỆ XUỐNG DÒNG: Thiết lập cấu trúc Flexbox cho thanh Nav */
+        nav {
+            display: flex;
+            align-items: center;
+            white-space: nowrap; /* Ngăn chặn việc ngắt chữ xuống dòng */
+        }
+        
+        nav a { 
+            color: var(--text-light); 
+            text-decoration: none; 
+            margin-left: 25px; /* Giảm nhẹ từ 35px xuống 25px để tối ưu không gian hiển thị */
+            font-size: 16px; 
+            letter-spacing: 2px; 
+            text-transform: uppercase; 
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active { color: var(--gold); }
+
+        /* SỬA LỖI NÚT ĐĂNG NHẬP XUỐNG DÒNG */
+        .auth-buttons {
+            flex-shrink: 0; /* Khóa kích thước khối đăng nhập */
+        }
+
+        .auth-buttons a { 
+            margin-left: 20px; 
+            border: 2px solid var(--gold); 
+            padding: 8px 22px; 
+            color: white; 
+            font-weight: 700;
+            text-decoration: none; 
+            background: var(--red);
+            transition: all 0.3s ease; 
+            display: inline-block;
+            white-space: nowrap; /* Ép chữ chữ Đăng Nhập/Đăng Xuất luôn thẳng hàng */
+        }
+        
+        .auth-buttons a:hover { 
+            background: var(--gold); 
+            color: #000; 
+        }
+
+        /* Form Khu Vực Liên Hệ Luxury */
+        .contact-wrapper { max-width: 600px; margin: 200px auto 120px; padding: 0 20px; }
+        .title { text-align: center; font-size: 42px; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 20px; font-weight: 300; }
+        .subtitle { text-align: center; color: var(--text-muted); font-size: 16px; letter-spacing: 1px; margin-bottom: 60px; line-height: 1.6; }
+
+        .form-group { position: relative; margin-bottom: 45px; }
+        .form-group input, .form-group textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(212,175,55,0.3); color: white; padding: 10px 0; font-size: 18px; outline: none; transition: border-color 0.3s; resize: none; }
+        .form-group input:focus, .form-group textarea:focus { border-bottom-color: var(--gold); }
+        
+        .form-group label { position: absolute; top: 10px; left: 0; font-size: 16px; color: var(--text-muted); pointer-events: none; transition: 0.3s ease all; letter-spacing: 1px; }
+        
+        /* Hiệu ứng nổi Label khi Focus hoặc đã có nội dung */
+        .form-group input:focus ~ label, .form-group input:valid ~ label,
+        .form-group textarea:focus ~ label, .form-group textarea:valid ~ label { top: -20px; font-size: 13px; color: var(--gold); letter-spacing: 2px; }
+
+        .btn-submit { display: block; width: 100%; background: transparent; border: 1px solid var(--gold); color: white; padding: 18px; font-size: 14px; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; cursor: pointer; transition: 0.4s; }
+        .btn-submit:hover { background: var(--gold); color: black; box-shadow: 0 0 20px rgba(212,175,55,0.3); }
+
+        /* Khối Footer Thượng Lưu thống nhất */
+        footer {
+            background: #050505;
+            padding: 80px 10% 40px;
+            border-top: 2px solid var(--gold);
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        
+        .footer-column ul li a {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover { color: var(--gold-bright); }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 30px;
+        }
+
+        /* Định dạng Con trỏ chuột tùy biến hoàng gia */
+        .custom-cursor {
+            width: 10px; height: 10px; background: #D4AF37; border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999999;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        .custom-cursor-glow {
+            width: 40px; height: 40px; border: 1px solid rgba(214, 175, 55, 0.4); border-radius: 50%;
+            position: fixed; transform: translate(-50%, -50%); pointer-events: none; z-index: 999998;
+            transition: all 0.08s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">Laniere de <span>Lan</span></a>
+        <nav>
+            <a href="index.html">Trang Chủ</a>
+            <a href="gioithieu.html">Giới Thiệu</a>
+            <a href="sanpham.html">Sản Phẩm</a>
+            <a href="khuyenmai.html">Khuyến Mãi</a>
+            <a href="danhgia.html">Đánh Giá</a>
+            <a href="lienhe.html" class="active">Liên Hệ</a>
+        </nav>
+        <div class="auth-buttons" id="auth-section">
+            <a href="dangnhap.html">Đăng Nhập</a>
+        </div>
+    </header>
+
+    <div class="contact-wrapper">
+        <h1 class="title">Đăng Ký Tư Vấn Thượng Lưu</h1>
+        <p class="subtitle">Hãy để lại thông tin cá nhân. Chuyên viên Concierge của chúng tôi sẽ thiết lập một cuộc hẹn bảo mật và riêng tư tối tuyệt.</p>
+
+        <form onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <input type="text" required id="fullname" name="fullname">
+                <label>DANH XƯNG & HỌ TÊN</label>
+            </div>
+            <div class="form-group">
+                <input type="email" required id="email" name="email">
+                <label>ĐỊA CHỈ EMAIL</label>
+            </div>
+            <div class="form-group">
+                <input type="tel" required id="phone" name="phone">
+                <label>SỐ ĐIỆN THOẠI CÁ NHÂN</label>
+            </div>
+            <div class="form-group">
+                <textarea rows="4" required id="interest" name="interest"></textarea>
+                <label>DÒNG XE HOẶC ĐẶC QUYỀN QUÝ KHÁCH QUAN TÂM</label>
+            </div>
+            <button type="submit" class="btn-submit">GỬI YÊU CẦU BẢO MẬT</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Thương Hiệu</h3>
+                <ul>
+                    <li><a href="#">Lịch sử độc bản</a></li>
+                    <li><a href="#">Triết lý thiết kế</a></li>
+                    <li><a href="#">Đội ngũ nghệ nhân</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kiệt Tác</h3>
+                <ul>
+                    <li><a href="san pham.html">Siêu xe thể thao</a></li>
+                    <li><a href="san pham.html">Bộ sưu tập Bespoke</a></li>
+                    <li><a href="san pham.html">Limited Edition</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Dịch Vụ</h3>
+                <ul>
+                    <li><a href="#">Đặc quyền Laniere Privilege</a></li>
+                    <li><a href="#">Bảo dưỡng thượng lưu</a></li>
+                    <li><a href="lien he.html">Đăng ký lái thử</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kết Nối</h3>
+                <ul>
+                    <li><a href="tel:1800LANIERE">Hotline: 1800 LANIERE</a></li>
+                    <li><a href="#">Showroom Hà Nội & HCMC</a></li>
+                    <li><a href="#">Đại sứ thương hiệu</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 LANIERE DE LAN. LÊ MAI LAN T25TKDH2. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-glow" id="cursor-glow"></div>
+
+    <script>
+        // 1. Quản lý trạng thái Đăng Nhập đồng bộ hệ thống công cộng
+        document.addEventListener("DOMContentLoaded", function() {
+            const user = JSON.parse(localStorage.getItem("currentUser"));
+            if(user) {
+                document.getElementById("auth-section").innerHTML = `
+                    <span style="color:#D4AF37; margin-right:15px; font-weight: 600; font-size:16px;">Chào, ${user.name}</span>
+                    <a href="#" style="background:transparent;" onclick="localStorage.removeItem('currentUser');location.reload();">Đăng Xuất</a>
+                `;
+            }
+        });
+
+        // 2. Logic xử lý Form Gửi Dữ Liệu
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("Thông tin của Quý khách đã mã hóa mã số VIP và chuyển tới Giám đốc chi nhánh. Xin cảm ơn!");
+            window.location.href = "index.html";
+        }
+
+        // 3. Logic điều khiển Con Trỏ Chuột Hoàng Gia đám mây trễ
+        const cursor = document.getElementById('cursor');
+        const glow = document.getElementById('cursor-glow');
+
+        window.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+            }, 50);
+        });
+
+        // Kích hoạt hiệu ứng phóng đại tương tác tinh tế
+        document.querySelectorAll('a, button, input, textarea').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+                glow.style.background = 'rgba(214, 175, 55, 0.2)';
+            });
+            item.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                glow.style.background = 'transparent';
+            });
+        });
+    </script>
+</body>
+</html>
